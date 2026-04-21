@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Información USS - Sede Lima</title>
+    <!-- Montserrat & Inter Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5FED00;
+            --secondary-color: #333333;
+            --text-dark: #2D2D2D;
+            --text-light: #666666;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8F9FA;
+            --bg-accent: #333333;
+            --border-color: #EDEDED;
+            --radius-large: 2rem;
+            --radius-medium: 1.5rem;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: #FDFDFD;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- Bento Layout Wrapper --- */
+        .bento-wrapper {
+            max-width: 1400px;
+            margin: calc(var(--header-height) + 20px) auto 40px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .bento-wrapper {
+                grid-template-columns: repeat(1, 1fr);
+                display: flex;
+                flex-direction: column;
+            }
+        }
+
+        /* --- Scroll Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        header {
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-logo {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-logo .dot {
+            width: 12px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- Bento Box Base --- */
+        section, .bento-item {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-large);
+            padding: 50px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        section:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        }
+
+        /* --- Hero Section (Bento Large) --- */
+        .hero {
+            grid-column: span 8;
+            grid-row: span 2;
+            min-height: 500px;
+            background: var(--bg-light) url('https://picsum.photos/seed/library/1200/800?blur=50') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: left;
+            padding: 60px;
+            border: none;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(248,249,FA,0.95) 0%, rgba(248,249,FA,0.4) 100%);
+            z-index: 1;
+        }
+
+        .hero > * { position: relative; z-index: 2; }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            max-width: 600px;
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .hero h1 span {
+                /* background: var(--secondary-color); */
+            color: var(--primary-color);
+            /* padding: 10px 10px;
+            border-radius: 10px;
+            display: inline-block; */
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            max-width: 450px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(95, 237, 0, 0.2);
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(95, 237, 0, 0.3);
+        }
+
+        /* Boton de Whatsapp */
+
+         .whatsapp-btn {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 8px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            color: var(--bg-white);
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(95, 237, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .whatsapp-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* --- Nosotros (Bento Secondary) --- */
+        #nosotros {
+            grid-column: span 4;
+            grid-row: span 2;
+            background: var(--bg-accent);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #nosotros .section-title { text-align: left; margin-bottom: 20px; }
+        #nosotros h2 { font-size: 1.5rem; color: var(--primary-color); text-transform: uppercase; letter-spacing: 0.1em; }
+        #nosotros h2::after { display: none; }
+
+        .nosotros-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nosotros-card {
+            background: transparent;
+            padding: 0;
+            text-align: left;
+            border: none;
+        }
+
+        .nosotros-card:hover { transform: none; box-shadow: none; background: transparent; }
+
+        .nosotros-card .icon-box {
+            width: 40px;
+            height: 40px;
+            background: rgba(95, 237, 0, 0.2);
+            margin: 0 0 15px;
+            color: var(--primary-color);
+        }
+
+        .nosotros-card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .nosotros-card p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        /* --- Servicios (Bento Large Wide) --- */
+        #servicios {
+            grid-column: span 12;
+            background: white;
+        }
+
+        .section-title { margin-bottom: 40px; }
+        .section-title h2 { font-size: 2rem; color: var(--secondary-color); text-transform: uppercase; }
+        .section-title h2::after { height: 6px; width: 60px; left: 0; transform: none; bottom: -5px; }
+
+        .services-container { margin-bottom: 40px; }
+        .services-subtitle {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            border: none;
+            padding: 0;
+            opacity: 0.6;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: var(--radius-medium);
+            border: 1px solid transparent;
+            box-shadow: none;
+        }
+
+        .service-card:hover {
+            background: white;
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .service-card .icon { font-size: 1.5rem; margin-bottom: 15px; }
+        .service-card h4 { font-size: 0.9rem; margin-bottom: 8px; text-transform: uppercase; }
+        .service-card p { font-size: 0.8rem; }
+
+        /* --- Recursos & Formacion (Split Bento) --- */
+        .dual-section {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: transparent;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+        }
+
+        .dual-box {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-large);
+            padding: 40px;
+        }
+
+        .dual-box h3 { font-size: 1.2rem; margin-bottom: 20px; text-transform: uppercase; }
+        .dual-list li { font-size: 0.9rem; margin-bottom: 10px; }
+
+        /* --- Contacto (Bento Box) --- */
+        #contacto {
+            grid-column: span 12;
+            background: #F0F0F0;
+        }
+
+        .contact-container {
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info .icon { font-size: 1.2rem; }
+        .contact-info h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); }
+        .contact-info p { font-size: 0.95rem; font-weight: 600; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-color);
+            padding: 30px 5%;
+            margin-top: 20px;
+            border-radius: var(--radius-large) var(--radius-large) 0 0;
+        }
+
+        footer p { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                color: var(--secondary-color);
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 40px 20px;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 25px;
+                align-items: center;
+            }
+
+            nav ul li a {
+                font-size: 0.9rem;
+            }
+
+            .hero { padding: 40px; min-height: 400px; }
+            .hero h1 { font-size: 2.2rem; }
+            .dual-section { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+            section { padding: 30px; }
+        }
+
+        /* SVG Icons Styling */
+        svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-logo">
+            <div class="dot"></div>
+            Centro de Información USS <span style="opacity: 0.4; margin-left: 5px;">| Lima</span>
+        </div>
+        <div class="mobile-menu-btn" id="menuToggle">☰</div>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="bento-wrapper">
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <h1 class="reveal">Accede al conocimiento, <span>impulsa tu aprendizaje</span></h1>
+            <p class="reveal">Información, recursos y espacios diseñados para fortalecer tu desarrollo académico en la sede Lima.</p>
+            <a href="#servicios" class="btn-primary reveal">Ver servicios disponibles</a>
+        </section>
+
+        <!-- Nosotros Section -->
+        <section id="nosotros">
+            <div class="nosotros-grid">
+                <div class="nosotros-card reveal">
+                    <h3>Misión</h3>
+                    <p>Facilitar y enriquecer la enseñanza e investigación mediante recursos y servicios de información necesarios para nuestra comunidad universitaria.</p>
+                </div>
+                <div class="nosotros-card reveal">
+                    <h3>Visión</h3>
+                    <p>Ser reconocidos como referentes en innovación y calidad en la generación de conocimientos a nivel nacional.</p>
+                </div>
+                <div class="nosotros-card reveal">
+                    <h3>Objetivos</h3>
+                    <p>Fortalecer los servicios del Centro de Información para apoyar la formación académica e investigación, promover la lectura, capacitar a los usuarios en el uso de recursos, ampliar el acceso a la comunidad y contribuir al desarrollo de redes de información universitarias..</p>
+                </div>
+                <div class="whatsapp-btn">
+                    <a href="#" id="whatsappBtn" class="whatsapp-btn">
+                        <img src="./src/icon_what.svg" alt="WhatsApp" class="whatsapp-icon">
+                        Atención por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios Section -->
+        <section id="servicios">
+            <div class="section-title reveal">
+                <h2>Nuestros Servicios</h2>
+            </div>
+            <!-- Disponibles -->
+            <div class="services-container">
+                <h3 class="services-subtitle reveal">Disponibles ahora</h3>
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <div class="icon">📖</div>
+                        <h4>Préstamo en sala</h4>
+                        <p>Consulta materiales bibliográficos dentro de la biblioteca en un ambiente cómodo y adecuado para el estudio.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <div class="icon">🏠</div>
+                        <h4>Préstamo a domicilio</h4>
+                        <p>Lleva libros a casa presentando tu carnet de biblioteca y accede a la información cuando la necesites.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <div class="icon">💻</div>
+                        <h4>Préstamo de PC</h4>
+                        <p>Accede a computadoras de la biblioteca para realizar tus trabajos académicos, con un tiempo máximo de uso de 2 horas.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <div class="icon">🌐</div>
+                        <h4>Base de datos</h4>
+                        <p>Accede a recursos digitales especializados con información académica, científica y actualizada.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proximamente -->
+            <div class="services-container" style="margin-bottom: 0;">
+                <h3 class="services-subtitle reveal">Próximamente</h3>
+                <div class="services-grid">
+                    <div class="service-card reveal">
+                        <span class="badge-soon">Pronto</span>
+                        <div class="icon">🔍</div>
+                        <h4>Referencia</h4>
+                        <p>Asesoría especializada.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <span class="badge-soon">Pronto</span>
+                        <div class="icon">🏫</div>
+                        <h4>Alfabetización</h4>
+                        <p>Talleres de búsqueda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dual Content Section (Formacion & Recursos)
+        <div class="dual-section" id="recursos">
+            <div class="dual-box reveal">
+                <h3>Formación</h3>
+                <ul class="dual-list">
+                    <li>Estrategias de búsqueda académica.</li>
+                    <li>Uso de bases de datos científicas.</li>
+                    <li>Gestión de referencias bibliográficas.</li>
+                </ul>
+            </div>
+            <div class="dual-box reveal" style="background: var(--bg-light);">
+                <h3>Recursos</h3>
+                <ul class="dual-list">
+                    <li>Biblioteca Virtual USS.</li>
+                    <li>Bases MyLoft y ProQuest.</li>
+                    <li>Repositorio Institucional.</li>
+                </ul>
+            </div>
+        </div> -->
+
+        <!-- Contacto Section -->
+        <section id="contacto">
+            <div class="contact-container">
+                <div class="contact-info reveal">
+                    <h3 style="margin-bottom: 30px; text-transform: uppercase; font-size: 1.2rem;">Contacto</h3>
+                    <div>
+                        <h4>Ubicación</h4>
+                        <p>Sede Lima - Miraflores</p>
+                    </div>
+                    <div>
+                        <h4>Horario</h4>
+                        <p>Lun-Vie: 08:00 - 20:00</p>
+                    </div>
+                    <div>
+                        <h4>Correo</h4>
+                        <p>biblioteca.lim@uss.edu.pe</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 UNIVERSIDAD SEÑOR DE SIPÁN - SEDE LIMA</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            menuToggle.textContent = mainNav.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close menu on link click (mobile)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                menuToggle.textContent = '☰';
+            });
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Initial check
+        reveal();
+
+        // Smooth scroll for Safari/older browsers
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Boton de Whatsapp
+
+        document.getElementById("whatsappBtn").addEventListener("click", function(e) {
+        e.preventDefault();
+
+        const telefono = "51999999999"; // Reemplaza con tu número (formato internacional)
+        const mensaje = encodeURIComponent("Hola, deseo realizar una consulta.");
+
+        const url = `https://wa.me/${telefono}?text=${mensaje}`;
+        window.open(url, "_blank");
+        });
+    </script>
+</body>
+</html>
